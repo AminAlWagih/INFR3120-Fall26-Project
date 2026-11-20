@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<div class="container mt-4" style="max-width: 640px;">
+  <h1 class="h3"><%= heading %></h1>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <%# This one form is used for both creating and editing %>
+  <form method="post" action="<%= action %>">
+    <div class="mb-3">
+      <label class="form-label" for="name">Playlist name</label>
+      <input class="form-control" id="name" name="name" required maxlength="80" value="<%= playlist.name || '' %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="creator">Your name</label>
+      <input class="form-control" id="creator" name="creator" required maxlength="60" value="<%= playlist.creator || '' %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="genre">Genre</label>
+      <input class="form-control" id="genre" name="genre" value="<%= playlist.genre || '' %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="description">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="2" maxlength="400"><%= playlist.description || '' %></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="songs">Songs (one per line)</label>
+      <textarea class="form-control" id="songs" name="songs" rows="6"><%= playlist.songs || '' %></textarea>
+    </div>
+    <button class="btn btn-teal" type="submit">Save</button>
+    <a class="btn btn-outline-secondary" href="/">Cancel</a>
+  </form>
+</div>
+<%- include('partials/footer') %>

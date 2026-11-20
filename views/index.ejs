@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="hero text-center">
+  <div class="container">
+    <h1>SoundStack</h1>
+    <p class="lead">Build, share and manage your playlists in one place.</p>
+    <%# Hero button: takes the user to the form that creates a playlist %>
+    <a class="btn btn-teal btn-lg" href="/playlists/new"><i class="fa-solid fa-plus"></i> Create a Playlist</a>
+  </div>
+</section>
+
+<div class="container mt-4">
+  <h2 class="h4">All Playlists</h2>
+  <% if (playlists.length === 0) { %>
+    <p class="text-muted">No playlists yet. Create the first one!</p>
+  <% } else { %>
+  <div class="table-responsive">
+    <table class="table table-striped bg-white align-middle">
+      <thead>
+        <tr><th>Name</th><th>Creator</th><th>Genre</th><th>Songs</th><th class="text-end">Actions</th></tr>
+      </thead>
+      <tbody>
+        <% playlists.forEach(function (p) { %>
+        <tr>
+          <td><a href="/playlists/<%= p.id %>"><%= p.name %></a></td>
+          <td><%= p.creator %></td>
+          <td><%= p.genre %></td>
+          <td><%= p.songs.length %></td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="/playlists/<%= p.id %>/edit">Edit</a>
+            <form class="d-inline" method="post" action="/playlists/<%= p.id %>/delete">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

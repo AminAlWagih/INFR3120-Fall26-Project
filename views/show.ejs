@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<div class="container mt-4">
+  <h1 class="h3"><%= playlist.name %></h1>
+  <p class="text-muted">by <%= playlist.creator %> &middot; <%= playlist.genre %></p>
+  <p><%= playlist.description %></p>
+  <h2 class="h5">Songs</h2>
+  <ol>
+    <% playlist.songs.forEach(function (s) { %><li><%= s %></li><% }) %>
+  </ol>
+  <a class="btn btn-outline-secondary" href="/">Back</a>
+  <a class="btn btn-outline-secondary" href="/playlists/<%= playlist.id %>/edit">Edit</a>
+</div>
+<%- include('partials/footer') %>
