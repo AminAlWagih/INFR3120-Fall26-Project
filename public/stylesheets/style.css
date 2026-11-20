@@ -1,0 +1,9 @@
+/* SoundStack styles: small custom layer on top of Bootstrap. */
+:root { --navy:#0B132B; --midnight:#1C2541; --teal:#5BC0BE; --mist:#F4F7FA; }
+body { background: var(--mist); }
+.site-header { background: linear-gradient(to right, var(--navy), var(--midnight)); }
+.hero { background: linear-gradient(135deg, var(--navy), var(--midnight)); color: #fff; padding: 3rem 0; }
+.btn-teal { background: var(--teal); color: var(--navy); font-weight: 600; border: 0; }
+.btn-teal:hover { background: #4aa9a7; color: var(--navy); }
+.logo { height: 40px; width: 40px; }
+.site-footer { background: linear-gradient(45deg, var(--navy), var(--midnight)); color: #fff; }
