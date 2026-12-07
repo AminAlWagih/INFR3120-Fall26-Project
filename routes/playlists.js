@@ -3,6 +3,7 @@
 const express = require('express');
 const router = express.Router();
 const Playlist = require('../models/Playlist');
+const { requireLogin } = require('../middleware/auth'); // protects update and delete
 
 // Turns the textarea text (one song per line) into an array of songs.
 function parseSongs(text) {
@@ -47,8 +48,8 @@ router.get('/:id', async function (req, res, next) {
   }
 });
 
-// UPDATE (form): show the form filled in with the playlist's values.
-router.get('/:id/edit', async function (req, res, next) {
+// UPDATE (form, login required): show the form filled in with the playlist's values.
+router.get('/:id/edit', requireLogin, async function (req, res, next) {
   try {
     const playlist = await Playlist.findById(req.params.id);
     if (!playlist) return next();
@@ -60,8 +61,8 @@ router.get('/:id/edit', async function (req, res, next) {
   }
 });
 
-// UPDATE (submit): save the changes.
-router.post('/:id', async function (req, res, next) {
+// UPDATE (submit, login required): save the changes.
+router.post('/:id', requireLogin, async function (req, res, next) {
   try {
     await Playlist.findByIdAndUpdate(
       req.params.id,
@@ -80,8 +81,8 @@ router.post('/:id', async function (req, res, next) {
   }
 });
 
-// DELETE: remove the playlist, then go back to the home page.
-router.post('/:id/delete', async function (req, res, next) {
+// DELETE (login required): remove the playlist, then go back to the home page.
+router.post('/:id/delete', requireLogin, async function (req, res, next) {
   try {
     await Playlist.findByIdAndDelete(req.params.id);
     res.redirect('/');
