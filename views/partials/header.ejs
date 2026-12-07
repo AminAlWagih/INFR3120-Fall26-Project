@@ -1,13 +1,17 @@
-<%# Shared navigation bar with the team logo and site name %>
+<%# Shared navigation bar. Logged out: only Login. Logged in: only Logout. %>
 <nav class="navbar navbar-expand-md navbar-dark site-header">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2" href="/">
       <img src="/images/logo.svg" alt="SoundStack team logo" class="logo">
       <span>SoundStack</span>
     </a>
-    <div class="navbar-nav ms-auto">
-      <a class="nav-link" href="/">Home</a>
-      <a class="nav-link" href="/playlists/new">Create Playlist</a>
+    <div class="navbar-nav ms-auto flex-row gap-3 align-items-center">
+      <% if (user) { %>
+        <span class="navbar-text small">Hi, <%= user.username %></span>
+        <a class="nav-link" href="/logout">Logout</a>
+      <% } else { %>
+        <a class="nav-link" href="/login">Login</a>
+      <% } %>
     </div>
   </div>
 </nav>

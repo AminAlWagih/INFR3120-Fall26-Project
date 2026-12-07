@@ -9,6 +9,6 @@
     <% playlist.songs.forEach(function (s) { %><li><%= s %></li><% }) %>
   </ol>
   <a class="btn btn-outline-secondary" href="/">Back</a>
-  <a class="btn btn-outline-secondary" href="/playlists/<%= playlist.id %>/edit">Edit</a>
+  <% if (user) { %><a class="btn btn-outline-secondary" href="/playlists/<%= playlist.id %>/edit">Edit</a><% } %>
 </div>
 <%- include('partials/footer') %>
